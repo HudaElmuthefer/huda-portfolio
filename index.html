@@ -979,9 +979,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     [[1,1],[2.01,.22],[3.98,.06]].forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d/m**.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)})}
   let lastH=0;
   const S={
-    hover(){const n=performance.now();if(n-lastH<110)return;lastH=n;bell(N[Math.floor(Math.random()*N.length)]*2,.012,0,.35)},
+    hover(){const n=performance.now();if(n-lastH<110)return;lastH=n;bell(N[Math.floor(Math.random()*N.length)]*2,.02,0,.35)},
     click(){bell(N[2],.05,0,.7);bell(N[3],.04,.07,.9)},
     tick(){bell(N[4],.03,0,.3)},
+    note(i){const n=performance.now();if(n-lastH<70)return;lastH=n;bell(N[i%N.length]*2,.02,0,.45)},
     whoosh(){bell(N[0],.022,0,1.1);bell(N[2],.018,.09,1.1);bell(N[3],.014,.18,1.2)},
     open(){bell(N[0],.04,0,.9);bell(N[2],.04,.08,.9);bell(N[4],.035,.16,1.1)},
     close(){bell(N[4],.03,0,.6);bell(N[2],.03,.08,.8)},
@@ -1002,8 +1003,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   try{if(localStorage.getItem('snd')==='1'){const once=()=>{set(true,true);removeEventListener('pointerdown',once)};addEventListener('pointerdown',once)}}catch(e){}
   setTimeout(()=>{if(!on)say('اضغط لتفعيل الصوت التفاعلي','Tap to enable interactive sound')},2500);
   // hover + click sounds
-  const hv='button,.portfolio-card,.tech-card,.contact-link,.filter-btn,.btn-primary,.btn-outline,.nav-links a';let last=null;
-  document.addEventListener('mouseover',e=>{const t=e.target.closest(hv);if(t&&t!==last){last=t;S.hover()}else if(!t)last=null});
+  const hv='a,button,.portfolio-card,.tech-card,.contact-link,.filter-btn,.btn-primary,.btn-outline,.nav-links a,.skill-tag,.tech-tag,.tech-card-icon,.contact-link-icon,.stat,.exp-item,.fab';let last=null;
+  document.addEventListener('mouseover',e=>{const t=e.target.closest(hv);if(t&&t!==last){last=t;if(t.matches('.skill-tag,.tech-tag')){const sib=[...t.parentNode.children],i=sib.indexOf(t);S.note(i)}else S.hover()}else if(!t)last=null});
   document.addEventListener('click',e=>{if(e.target.closest('#snd'))return;if(e.target.closest('.lang-toggle')){S.lang();return}if(e.target.closest('.filter-btn')){S.tick();S.click();return}if(e.target.closest('.play-overlay,video')){S.play();return}if(e.target.closest('.card-thumb img,.tech-shots img')){S.open();return}if(e.target.closest('a,button,.portfolio-card,.tech-card,.skill-tag,.contact-link'))S.click()},true);
   const lb=document.getElementById('lb');new MutationObserver(()=>{S[lb.classList.contains('open')?'open':'close']()}).observe(lb,{attributes:true,attributeFilter:['class']});
   // whoosh on section entry
