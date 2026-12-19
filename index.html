@@ -998,10 +998,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if(on){init();AC.resume();S.on();quiet||say('الصوت التفاعلي مفعّل','Interactive sound on')}
     else{quiet||say('تم كتم الصوت','Sound muted')}
   }
-  btn.addEventListener('click',()=>set(!on));
-  try{if(localStorage.getItem('snd')!=='0')btn.classList.add('hint')}catch(e){btn.classList.add('hint')}
-  try{if(localStorage.getItem('snd')==='1'){const once=()=>{set(true,true);removeEventListener('pointerdown',once)};addEventListener('pointerdown',once)}}catch(e){}
-  setTimeout(()=>{if(!on)say('اضغط لتفعيل الصوت التفاعلي','Tap to enable interactive sound')},2500);
+  btn.addEventListener('click',()=>{window.__sndUser=1;set(!on)});
+  // sound is ON by default; it stays off only if the visitor muted it earlier
+  let muted=false;try{muted=localStorage.getItem('snd')==='0'}catch(e){}
+  if(!muted){btn.classList.add('on');
+    const once=e=>{if(e.target&&e.target.closest&&e.target.closest('#snd'))return;['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,once,true));if(!on&&!window.__sndUser){on=true;init();AC.resume();try{localStorage.setItem('snd','1')}catch(_){}}};
+    ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,once,true))}
   // hover + click sounds
   const hv='a,button,.portfolio-card,.tech-card,.contact-link,.filter-btn,.btn-primary,.btn-outline,.nav-links a,.skill-tag,.tech-tag,.tech-card-icon,.contact-link-icon,.stat,.exp-item,.fab';let last=null;
   document.addEventListener('mouseover',e=>{const t=e.target.closest(hv);if(t&&t!==last){last=t;if(t.matches('.skill-tag,.tech-tag')){const sib=[...t.parentNode.children],i=sib.indexOf(t);S.note(i)}else S.hover()}else if(!t)last=null});
