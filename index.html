@@ -93,7 +93,10 @@ section{padding:100px 6vw;max-width:1400px;margin:auto;position:relative}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .about-text{font-size:1rem;color:var(--muted);line-height:2}
 .about-text p{margin-bottom:20px}
-.skills-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skills-list{display:flex;flex-direction:column;gap:22px}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill-group-title{font-size:.78rem;letter-spacing:.08em;color:var(--cyan);margin:0 4px 10px;display:flex;align-items:center;gap:10px}
+.skill-group-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .skill-tag{padding:12px 16px;background:var(--glass);border:1px solid var(--line);border-radius:14px;font-size:.88rem;color:#dfe7ff;text-align:center;backdrop-filter:blur(10px);transition:transform .3s,box-shadow .3s,border-color .3s}
 .skill-tag:last-child:nth-child(odd){grid-column:1/-1}
 .skill-tag:hover{transform:translateY(-5px) scale(1.05);border-color:var(--cyan);box-shadow:0 0 24px rgba(53,212,255,.4)}
@@ -320,28 +323,43 @@ body:not(.en) .exp-photo{margin:4px 18px 10px 0}
       <p data-ar="حاصلة على دبلوم عالٍ في إدارة الجودة من جامعة البصرة، ومدربة معتمدة في البورد الأوروبي والبورد الأمريكي البريطاني. مطورة تطبيقات ويب Full-Stack بـ React وNode.js، ومصممة غرافيك وفنانة رقمية." data-en="Holds a Higher Diploma in Quality Management from the University of Basra, and is a certified trainer of the European Board and the American-British Board. Full-Stack web developer using React and Node.js, graphic designer, and digital artist.">حاصلة على دبلوم عالٍ في إدارة الجودة من جامعة البصرة، ومدربة معتمدة في البورد الأوروبي والبورد الأمريكي البريطاني. مطورة تطبيقات ويب Full-Stack بـ React وNode.js، ومصممة غرافيك وفنانة رقمية.</p>
     </div>
     <div class="skills-list">
-      <div class="skill-tag">Primavera P6</div>
-      <div class="skill-tag" data-ar="مراقبة الوثائق DCC" data-en="Document Control DCC">مراقبة الوثائق DCC</div>
-      <div class="skill-tag">AutoCAD</div>
-      <div class="skill-tag">Revit</div>
-      <div class="skill-tag">PLC / SCADA / HMI</div>
-      <div class="skill-tag" data-ar="إدارة الشبكات" data-en="Network Administration">إدارة الشبكات</div>
-      <div class="skill-tag" data-ar="إدارة الجودة" data-en="Quality Management">إدارة الجودة</div>
-      <div class="skill-tag">Lean</div>
-      <div class="skill-tag">Six Sigma</div>
-      <div class="skill-tag">Kaizen</div>
-      <div class="skill-tag">Deming Cycle (PDCA)</div>
-      <div class="skill-tag">KPI</div>
-      <div class="skill-tag">Pareto Analysis</div>
-      <div class="skill-tag">Fishbone Diagram</div>
-      <div class="skill-tag">Adobe Photoshop</div>
-      <div class="skill-tag">Adobe Illustrator</div>
-      <div class="skill-tag">Adobe Premiere</div>
-      <div class="skill-tag">CapCut</div>
-      <div class="skill-tag">React 19 / Node.js / Laravel</div>
-      <div class="skill-tag" data-ar="فن رقمي بالذكاء الاصطناعي" data-en="AI Digital Art">فن رقمي بالذكاء الاصطناعي</div>
-      <div class="skill-tag" data-ar="إنتاج مرئي" data-en="Video Production">إنتاج مرئي</div>
-      <div class="skill-tag" data-ar="تدريب وتأهيل" data-en="Training & Development">تدريب وتأهيل</div>
+      <div class="skill-group">
+        <div class="skill-group-title" data-ar="الهندسة والتقنية" data-en="Engineering & Technology">الهندسة والتقنية</div>
+        <div class="skill-grid">
+        <div class="skill-tag">Primavera P6</div>
+        <div class="skill-tag">AutoCAD</div>
+        <div class="skill-tag">Revit</div>
+        <div class="skill-tag">PLC / SCADA / HMI</div>
+        <div class="skill-tag" data-ar="إدارة الشبكات" data-en="Network Administration">إدارة الشبكات</div>
+        <div class="skill-tag" data-ar="مراقبة الوثائق DCC" data-en="Document Control DCC">مراقبة الوثائق DCC</div>
+        <div class="skill-tag">React 19 / Node.js / Laravel</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title" data-ar="الجودة والتحسين" data-en="Quality & Improvement">الجودة والتحسين</div>
+        <div class="skill-grid">
+        <div class="skill-tag" data-ar="إدارة الجودة" data-en="Quality Management">إدارة الجودة</div>
+        <div class="skill-tag">Lean</div>
+        <div class="skill-tag">Six Sigma</div>
+        <div class="skill-tag">Kaizen</div>
+        <div class="skill-tag">Deming Cycle (PDCA)</div>
+        <div class="skill-tag">KPI</div>
+        <div class="skill-tag">Pareto Analysis</div>
+        <div class="skill-tag">Fishbone Diagram</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title" data-ar="التصميم والإنتاج" data-en="Design & Production">التصميم والإنتاج</div>
+        <div class="skill-grid">
+        <div class="skill-tag">Adobe Photoshop</div>
+        <div class="skill-tag">Adobe Illustrator</div>
+        <div class="skill-tag">Adobe Premiere</div>
+        <div class="skill-tag">CapCut</div>
+        <div class="skill-tag" data-ar="فن رقمي بالذكاء الاصطناعي" data-en="AI Digital Art">فن رقمي بالذكاء الاصطناعي</div>
+        <div class="skill-tag" data-ar="إنتاج مرئي" data-en="Video Production">إنتاج مرئي</div>
+        <div class="skill-tag" data-ar="تدريب وتأهيل" data-en="Training & Development">تدريب وتأهيل</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
